@@ -765,5 +765,24 @@ splitPsg(); fitPsg(); fitKo(); fitRc(); placeEx(); document.fonts.ready.then(()=
   setInterval(sync, 300); sync();
 })();
 </script>
+<style>
+/* 해석 버튼: 아래 막대 대신 Read Closely 머리띠 안에 (K 키는 그대로) */
+#ui #koBtn{display:none!important}
+.rch .ins .koS{margin:0 auto 0 74px;flex:none;font:700 18px/1 Hyemin,sans-serif;color:#4C5372;background:#fff;border:2px solid #4C5372;border-radius:18px;padding:7px 18px;cursor:pointer}
+.rch .ins .koS:hover{background:#f4f0f8}
+body:not(.hideKo) .rch .ins .koS{background:#4C5372;color:#fff}
+@media print{.rch .ins .koS{display:none}}
+</style>
+<script>
+slides.forEach(s=>{
+  const ins = s.querySelector(".rch .ins");
+  if(!ins || !s.querySelector(".wls .ko")) return;
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "koS"; b.title = "해석 보이기/숨기기 (K)"; b.textContent = "해석";
+  ["pointerdown","mousedown","touchstart"].forEach(t=>b.addEventListener(t, e=>e.stopPropagation()));
+  b.addEventListener("click", e=>{ e.stopPropagation(); tg("hideKo"); });
+  ins.prepend(b);
+});
+</script>
 </body>
 </html>
